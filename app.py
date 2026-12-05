@@ -23,8 +23,8 @@ def create_invoice():
     return jsonify(INVOICES[invoice_id]), 201
 
 
-@app.route("/api/invoices/<int:invoice_id>/send", methods=["POST"])
-def send_invoice(invoice_id):
+@app.route("/api/invoices/<int:invoice_id>/dispatch", methods=["POST"])
+def dispatch_invoice(invoice_id):
     """Mark a draft invoice as sent. Sent invoices cannot be edited."""
     invoice = INVOICES.get(invoice_id)
     if not invoice:
