@@ -13,13 +13,13 @@ def list_invoices():
 
 @app.route("/api/invoices", methods=["POST"])
 def create_invoice():
-    """Create an invoice. Body: customer (str), amount_cents (int)."""
+    """Create an invoice. Body: customer (str), total_cents (int)."""
     data = request.get_json() or {}
-    if not data.get("customer") or not isinstance(data.get("amount_cents"), int):
-        return jsonify(error="customer and amount_cents are required"), 400
+    if not data.get("customer") or not isinstance(data.get("total_cents"), int):
+        return jsonify(error="customer and total_cents are required"), 400
     invoice_id = len(INVOICES) + 1
     INVOICES[invoice_id] = {"id": invoice_id, "customer": data["customer"],
-                            "amount_cents": data["amount_cents"], "status": "draft"}
+                            "total_cents": data["total_cents"], "status": "draft"}
     return jsonify(INVOICES[invoice_id]), 201
 
 
