@@ -34,4 +34,4 @@ def dispatch_invoice(invoice_id):
 
 
 if __name__ == "__main__":
-    app.run(port=int(__import__("os").environ.get("INVOICE_PORT", "5000")))
+    app.run(port=int(__import__("os").environ.get("INVOICES_LISTEN_PORT", "5000")))
